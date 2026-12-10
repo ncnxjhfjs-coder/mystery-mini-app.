@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYSTERY BOT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#09080b;color:#eee0d0;
+ font-family:Georgia,serif;
+}
+header{
+ padding:25px 18px;text-align:center;
+ background:linear-gradient(#171018,#09080b);
+ border-bottom:1px solid #806044;
+}
+header h1{font-size:30px;letter-spacing:4px;margin:8px}
+header p{color:#b9a28d;font-size:13px}
+main{padding:18px;max-width:520px;margin:auto}
+.panel{
+ background:#151116;border:1px solid #806044;
+ border-radius:12px;padding:18px;margin-bottom:16px;
+ box-shadow:0 4px 18px #000;
+}
+h2{color:#d9b48b;font-size:21px}
+button{
+ background:linear-gradient(110deg,#493023,#211817);
+ color:#f3d9b6;border:1px solid #a17b55;
+ border-radius:8px;padding:13px;
+ font-family:Georgia,serif;font-size:15px;
+ cursor:pointer;
+}
+button:active{opacity:.7}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{min-height:65px}
+.full{width:100%;margin-top:9px}
+.page{display:none}
+.page.active{display:block}
+.muted{color:#aa9a8b;font-size:13px}
+input,textarea,select{
+ width:100%;padding:12px;margin:7px 0;
+ background:#0b090c;color:white;
+ border:1px solid #70553f;border-radius:7px;
+ font:14px Georgia;
+}
+.story{
+ display:flex;gap:12px;align-items:center;
+ margin:12px 0;padding:12px;
+ background:#201920;border:1px solid #604831;
+ border-radius:9px;
+}
+.cover{font-size:38px}
+nav{
+ position:sticky;bottom:0;background:#100d12;
+ display:flex;justify-content:space-around;
+ border-top:1px solid #70553f;padding:12px 2px;
+}
+nav button{font-size:12px;padding:9px 5px}
+a{color:#d9b48b}
+</style>
+</head>
+<body>
+
+<header>
+<div>🌙</div>
+<h1>MYSTERY BOT</h1>
+<p>Расследуй. Разгадывай. Побеждай.</p>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<div class="panel" style="text-align:center">
+<div style="font-size:65px">🏚️</div>
+<h2>Добро пожаловать</h2>
+<p class="muted">Тайны ждут своего раскрытия...</p>
+<button class="full" onclick="show('stories')">Начать игру</button>
+</div>
+<div class="menu">
+<button onclick="show('stories')">📖 Истории</button>
+<button onclick="show('characters')">👥 Персонажи</button>
+<button onclick="show('chat')">💬 Общий чат</button>
+<button onclick="show('inventory')">🎒 Инвентарь</button>
+<button onclick="show('profile')">👤 Профиль</button>
+<button onclick="show('shop')">🛒 Магазин</button>
+<button onclick="show('support')">💌 Поддержка</button>
+<button onclick="show('settings')">⚙️ Настройки</button>
+</div>
+</section>
+
+<section id="stories" class="page">
+<div class="panel">
+<h2>📖 Выбор истории</h2>
+<div class="story"><div class="cover">🏚️</div><div><b>Дом за лесом</b><p class="muted">Исчезновение семьи и тайна старого дома.</p><button onclick="story('Дом за лесом')">Выбрать</button></div></div>
+<div class="story"><div class="cover">🕯️</div><div><b>Тёмное Рождество</b><p class="muted">Странные письма и пропавшая реликвия.</p><button onclick="story('Тёмное Рождество')">Выбрать</button></div></div>
+<div class="story"><div class="cover">🚂</div><div><b>Последний поезд</b><p class="muted">Поезд, которого нет на карте.</p><button onclick="story('Последний поезд')">Выбрать</button></div></div>
+</div>
+</section>
+
+<section id="game" class="page">
+<div class="panel">
+<h2 id="storyTitle">Расследование</h2>
+<div style="font-size:60px;text-align:center">🕯️</div>
+<p id="dialogue">Вы вошли в старый дом. Кто-то оставил записку на столе...</p>
+<button class="full" onclick="nextDialog()">Осмотреть комнату</button>
+<button class="full" onclick="nextDialog()">Поговорить со свидетелем</button>
+<button class="full" onclick="show('inventory')">Посмотреть улики</button>
+</div>
+</section>
+
+<section id="characters" class="page">
+<div class="panel">
+<h2>👥 Персонажи и NPC</h2>
+<div class="story"><div class="cover">👩🏻</div><div><b>Эвелина Райт</b><p class="muted">Свидетель. Знает больше, чем говорит.</p></div></div>
+<div class="story"><div class="cover">🕵🏻</div><div><b>Александр Грей</b><p class="muted">Детектив. Ищет правду.</p></div></div>
+<div class="story"><div class="cover">🎩</div><div><b>Генри Вуд</b><p class="muted">Подозреваемый. Его прошлое загадочно.</p></div></div>
+</div>
+</section>
+
+<section id="chat" class="page">
+<div class="panel">
+<h2>💬 Общий чат</h2>
+<p class="muted">Демонстрационный чат интерфейса</p>
+<div id="messages">🕯️ Добро пожаловать в комнату расследования!</div>
+<input id="message" placeholder="Написать сообщение...">
+<button class="full" onclick="sendMessage()">Отправить</button>
+</div>
+</section>
+
+<section id="inventory" class="page">
+<div class="panel">
+<h2>🎒 Инвентарь</h2>
+<div class="menu">
+<div>📸 Фотография</div><div>🗝️ Ключ</div>
+<div>📜 Записка</div><div>⌚ Часы</div>
+</div>
+<p class="muted">Найденные предметы будут появляться здесь.</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<div class="panel">
+<h2>👤 Профиль</h2>
+<div style="font-size:55px">🕵️</div>
+<b>Детектив</b>
+<p>Уровень: 1</p>
+<p>Монеты: 0</p>
+<p class="muted">Статистика будет подключена позже.</p>
+</div>
+</section>
+
+<section id="shop" class="page">
+<div class="panel">
+<h2>🛒 Магазин</h2>
+<p>🪙 Монеты</p>
+<p>🎨 Темы оформления</p>
+<p>🖼️ Коллекционные фоны</p>
+<p class="muted">Покупки пока демонстрационные.</p>
+</div>
+</section>
+
+<section id="support" class="page">
+<div class="panel">
+<h2>💌 Поддержка проекта</h2>
+<button class="full" onclick="show('complaint')">⚠️ Отправить жалобу</button>
+<button class="full" onclick="show('suggestion')">💡 Предложить идею</button>
+<button class="full" onclick="show('donation')">❤️ Пожертвовать проекту</button>
+</div>
+</section>
+
+<section id="complaint" class="page">
+<div class="panel">
+<h2>⚠️ Жалоба</h2>
+<input placeholder="Тема жалобы">
+<textarea placeholder="Опиши проблему"></textarea>
+<button class="full" onclick="alert('Демо: для отправки нужна серверная часть')">Отправить</button>
+</div>
+</section>
+
+<section id="suggestion" class="page">
+<div class="panel">
+<h2>💡 Пожелания</h2>
+<textarea placeholder="Твоя идея для MYSTERY BOT..."></textarea>
+<button class="full" onclick="alert('Демо: для отправки нужна серверная часть')">Отправить идею</button>
+</div>
+</section>
+
+<section id="donation" class="page">
+<div class="panel">
+<h2>❤️ Поддержать MYSTERY</h2>
+<p>Спасибо, что помогаешь развивать проект!</p>
+<p class="muted">Платёжную систему подключим отдельно.</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<div class="panel">
+<h2>⚙️ Настройки</h2>
+<button class="full" onclick="document.body.style.background='#15101b'">Фиолетовый фон</button>
+<button class="full" onclick="document.body.style.background='#09080b'">Тёмный фон</button>
+<button class="full" onclick="document.body.style.background='#19110c'">Коричневый фон</button>
+</div>
+</section>
+
+</main>
+
+<nav>
+<button onclick="show('home')">🏠<br>Главная</button>
+<button onclick="show('stories')">📖<br>Истории</button>
+<button onclick="show('chat')">💬<br>Чат</button>
+<button onclick="show('profile')">👤<br>Профиль</button>
+</nav>
+
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+function story(name){
+ document.getElementById('storyTitle').textContent=name;
+ document.getElementById('dialogue').textContent='Вы начинаете расследование: '+name+'. Перед вами первая загадка...';
+ show('game');
+}
+let step=0;
+function nextDialog(){
+ const lines=[
+ 'На полу лежит старая фотография. На обратной стороне есть надпись.',
+ 'Вы замечаете следы возле двери. Кто-то недавно был здесь.',
+ 'Из соседней комнаты доносится голос: «Вы не должны были приходить...»'
+ ];
+ document.getElementById('dialogue').textContent=lines[step%lines.length];
+ step++;
+}
+function sendMessage(){
+ const input=document.getElementById('message');
+ if(!input.value.trim())return;
+ document.getElementById('messages').innerHTML+=' <p>👤 Вы: '+input.value.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>';
+ input.value='';
+}
+</script>
+</body>
+  </html>
+  
